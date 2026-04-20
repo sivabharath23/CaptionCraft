@@ -1,0 +1,77 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --bg-mesh: radial-gradient(at 20% 20%, hsla(280, 100%, 88%, 0.6) 0px, transparent 50%),
+               radial-gradient(at 80% 10%, hsla(220, 100%, 90%, 0.5) 0px, transparent 50%),
+               radial-gradient(at 60% 80%, hsla(340, 100%, 90%, 0.5) 0px, transparent 50%);
+  }
+
+  .dark {
+    --bg-mesh: radial-gradient(at 20% 20%, hsla(280, 60%, 15%, 0.5) 0px, transparent 50%),
+               radial-gradient(at 80% 10%, hsla(220, 60%, 12%, 0.4) 0px, transparent 50%),
+               radial-gradient(at 60% 80%, hsla(340, 60%, 12%, 0.4) 0px, transparent 50%);
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    @apply font-body antialiased;
+    background-image: var(--bg-mesh);
+    background-attachment: fixed;
+  }
+}
+
+@layer components {
+  .glass-card {
+    @apply backdrop-blur-xl bg-white/90 dark:bg-slate-900/85 
+           border border-purple-200/50 dark:border-slate-700/60
+           rounded-2xl shadow-2xl shadow-purple-200/30 dark:shadow-purple-900/30;
+    background: linear-gradient(135deg, rgba(255,255,255,0.95) 0%, rgba(250,245,255,0.9) 100%);
+  }
+
+  .dark .glass-card {
+    background: linear-gradient(135deg, rgba(15,23,42,0.9) 0%, rgba(20,35,50,0.85) 100%);
+  }
+
+  .shimmer-skeleton {
+    background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+    background-size: 200% 100%;
+    animation: shimmer 1.5s infinite;
+  }
+
+  .dark .shimmer-skeleton {
+    background: linear-gradient(90deg, #1e293b 25%, #334155 50%, #1e293b 75%);
+    background-size: 200% 100%;
+    animation: shimmer 1.5s infinite;
+  }
+
+  .gradient-text {
+    @apply bg-gradient-to-r from-purple-600 via-pink-500 to-rose-500 
+           dark:from-purple-400 dark:via-pink-300 dark:to-rose-300
+           bg-clip-text text-transparent;
+  }
+
+  .btn-primary {
+    @apply relative overflow-hidden px-8 py-3.5 rounded-xl font-body font-semibold text-white
+           bg-gradient-to-r from-purple-600 to-pink-600
+           hover:from-purple-500 hover:to-pink-500
+           disabled:opacity-60 disabled:cursor-not-allowed
+           transition-all duration-300 
+           shadow-lg shadow-purple-500/40 hover:shadow-xl hover:shadow-purple-500/50
+           hover:-translate-y-0.5 active:translate-y-0;
+  }
+
+  .input-field {
+    @apply w-full px-4 py-3 rounded-xl font-body text-sm
+           bg-white/95 dark:bg-slate-800/90 
+           border border-purple-200/70 dark:border-slate-600
+           text-slate-800 dark:text-slate-100
+           placeholder:text-slate-500 dark:placeholder:text-slate-400
+           focus:outline-none focus:ring-2 focus:ring-purple-500/50 focus:border-purple-400
+           transition-all duration-200;
+    box-shadow: 0 2px 4px rgba(168, 85, 247, 0.08);
+  }
+}
